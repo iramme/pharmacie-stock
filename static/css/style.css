@@ -1,0 +1,350 @@
+:root {
+    --bleu-fonce: #1a3a5c;
+    --bleu-primaire: #2563eb;
+    --teal: #14b8a6;
+    --danger: #ef4444;
+    --fond-page: #eef3f8;
+    --texte-gris: #64748b;
+}
+
+body {
+    background: linear-gradient(180deg, #dceaf5 0%, #eef3f8 40%, #eef3f8 100%);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* ---- Navbar ---- */
+.navbar-glass {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-glass .navbar-brand {
+    color: var(--bleu-fonce) !important;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.navbar-glass .nav-link {
+    color: var(--bleu-primaire) !important;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+}
+
+.navbar-glass .nav-link:hover {
+    color: var(--bleu-fonce) !important;
+}
+
+/* ---- Cartes statistiques (dashboard) ---- */
+.stat-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1.5px solid transparent;
+    padding: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-card.teal { border-color: rgba(20, 184, 166, 0.35); }
+.stat-card.bleu { border-color: rgba(37, 99, 235, 0.35); }
+.stat-card.danger { border-color: rgba(239, 68, 68, 0.4); }
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.teal { background: rgba(20, 184, 166, 0.15); color: var(--teal); }
+.stat-icon.bleu { background: rgba(37, 99, 235, 0.15); color: var(--bleu-primaire); }
+.stat-icon.danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+.stat-valeur {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.stat-label {
+    color: var(--texte-gris);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* ---- Cartes contenu (listes) ---- */
+.panel-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.panel-glass .panel-header {
+    padding: 1.1rem 1.4rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border-bottom: 1px solid #eef1f5;
+}
+
+.panel-glass .list-group-item {
+    background: transparent;
+    border-color: #eef1f5;
+    padding: 0.9rem 1.4rem;
+}
+
+/* ---- Page titre ---- */
+.page-titre {
+    font-weight: 700;
+    color: var(--bleu-fonce);
+}
+
+/* ---- Tables générales ---- */
+.table-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    overflow: hidden;
+}
+/* ---- Navbar responsive fix ---- */
+.navbar-glass .container {
+    flex-wrap: nowrap;
+}
+
+.navbar-glass .navbar-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.navbar-glass .nav-link {
+    white-space: nowrap;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.65rem !important;
+}
+
+.navbar-glass .navbar-brand {
+    white-space: nowrap;
+    margin-right: 1.5rem;
+}
+/* ---- Formulaires glass ---- */
+.form-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+}
+
+.champ-icone {
+    position: relative;
+}
+
+.champ-icone label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.champ-icone .input-group-text {
+    background: rgba(37, 99, 235, 0.08);
+    border: 1.5px solid #e2e8f0;
+    border-right: none;
+    color: var(--bleu-primaire);
+}
+
+.champ-icone .form-control,
+.champ-icone .form-select {
+    border: 1.5px solid #e2e8f0;
+    border-left: none;
+    padding: 0.6rem 0.8rem;
+}
+
+.champ-icone .form-control:focus,
+.champ-icone .form-select:focus {
+    box-shadow: none;
+    border-color: var(--bleu-primaire);
+}
+
+.champ-icone.no-icon .form-control,
+.champ-icone.no-icon .form-select {
+    border-left: 1.5px solid #e2e8f0;
+    border-radius: 0.375rem;
+}
+
+.btn-teal {
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.7rem 2.5rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+}
+
+.btn-teal:hover {
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    color: white;
+}
+/* ---- Badges de statut ---- */
+.badge-glass {
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+/* ---- Boutons variantes ---- */
+.btn-bleu-glass {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.55rem 1.4rem;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+.btn-bleu-glass:hover { color: white; opacity: 0.9; }
+
+.btn-danger-glass {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.85rem;
+}
+.btn-danger-glass:hover { color: white; opacity: 0.9; }
+
+/* ---- Table glass ---- */
+.table-glass-wrap {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+.table-glass-wrap table { margin-bottom: 0; }
+.table-glass-wrap thead th {
+    background: rgba(37, 99, 235, 0.06);
+    color: #334155;
+    font-weight: 600;
+    border-bottom: none;
+    padding: 0.9rem 1rem;
+}
+.table-glass-wrap tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-color: #eef1f5;
+}
+
+/* ---- Barre de recherche ---- */
+.search-bar .input-group-text {
+    background: white;
+    border-right: none;
+    color: var(--texte-gris);
+}
+.search-bar .form-control, .search-bar .form-select {
+    border-left: none;
+}
+.search-bar .form-control:focus, .search-bar .form-select:focus {
+    box-shadow: none;
+}
+
+/* ---- Login ---- */
+.login-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+.navbar-glass form.d-inline button.nav-link {
+    color: var(--bleu-primaire) !important;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.navbar-glass form.d-inline button.nav-link:hover {
+    color: var(--bleu-fonce) !important;
+}
+/* ---- Page login plein écran ---- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.login-card-v2 {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 12px 40px rgba(30, 64, 130, 0.12);
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-icone-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #2dd4bf, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.login-icone-wrap i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.login-titre {
+    font-weight: 700;
+    color: var(--bleu-fonce);
+    text-align: center;
+    margin-bottom: 0.2rem;
+}
+
+.login-sous-titre {
+    color: var(--texte-gris);
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.login-card-v2 .champ-icone label {
+    font-size: 0.85rem;
+}
+
+.login-card-v2 .input-group-text {
+    background: rgba(37, 99, 235, 0.06);
+}

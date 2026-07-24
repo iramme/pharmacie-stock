@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}{{ session.nom }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-titre mb-0">{{ session.nom }}</h2>
+    {% if session.statut == 'en_cours' %}
+        <form method="post" action="{% url 'inventaire:cloturer' session.id %}" onsubmit="return confirm('Clôturer appliquera les écarts au stock. Continuer ?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger-glass px-3 py-2"><i class="bi bi-lock"></i> Clôturer et appliquer les écarts</button>
+        </form>
+    {% else %}
+        <span class="badge-glass bg-success-subtle text-success">Clôturé</span>
+    {% endif %}
+</div>
+
+<div class="table-glass-wrap">
+    <table class="table table-sm mb-0">
+        <thead>
+            <tr>
+                <th>Produit</th><th>N° Lot</th><th>Qté théorique</th><th>Qté comptée</th><th>Écart</th>
+                {% if session.statut == 'en_cours' %}<th>Action</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for ligne in lignes %}
+            <tr>
+                <td>{{ ligne.lot.produit }}</td>
+                <td>{{ ligne.lot.numero_lot }}</td>
+                <td>{{ ligne.quantite_theorique }}</td>
+                <td>{{ ligne.quantite_comptee|default:"—" }}</td>
+                <td>
+                    {% if ligne.ecart != None %}
+                        {% if ligne.ecart == 0 %}<span class="badge-glass bg-success-subtle text-success">0</span>
+                        {% else %}<span class="badge-glass bg-danger-subtle text-danger">{{ ligne.ecart }}</span>{% endif %}
+                    {% else %}—{% endif %}
+                </td>
+                {% if session.statut == 'en_cours' %}
+                <td>
+                    <form method="post" action="{% url 'inventaire:compter' ligne.id %}" class="d-flex gap-1">
+                        {% csrf_token %}
+                        <input type="number" name="quantite_comptee" class="form-control form-control-sm" style="width: 80px;" value="{{ ligne.quantite_comptee|default:'' }}" required>
+                        <button type="submit" class="btn btn-sm btn-bleu-glass py-1 px-2"><i class="bi bi-check"></i></button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Aucun lot dans cette session</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

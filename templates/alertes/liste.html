@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Alertes{% endblock %}
+
+{% block content %}
+<h2 class="page-titre mb-4"><i class="bi bi-exclamation-triangle"></i> Alertes</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card danger">
+            <div class="stat-icon danger"><i class="bi bi-x-circle"></i></div>
+            <div><p class="stat-valeur">{{ compteurs.perimes }}</p><p class="stat-label">Périmés</p></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card danger">
+            <div class="stat-icon danger"><i class="bi bi-clock-history"></i></div>
+            <div><p class="stat-valeur">{{ compteurs.critiques }}</p><p class="stat-label">Critique (&lt; 30j)</p></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bleu">
+            <div class="stat-icon bleu"><i class="bi bi-hourglass-split"></i></div>
+            <div><p class="stat-valeur">{{ compteurs.proches }}</p><p class="stat-label">Proche (&lt; 90j)</p></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card teal">
+            <div class="stat-icon teal"><i class="bi bi-box-seam"></i></div>
+            <div><p class="stat-valeur">{{ compteurs.stock_bas }}</p><p class="stat-label">Stock bas</p></div>
+        </div>
+    </div>
+</div>
+
+<h4 class="page-titre mb-3">Lots à surveiller</h4>
+<div class="table-glass-wrap mb-4">
+    <table class="table table-sm mb-0">
+        <thead>
+            <tr><th>Produit</th><th>N° Lot</th><th>Quantité</th><th>Péremption</th><th>Statut</th><th>Emplacement</th></tr>
+        </thead>
+        <tbody>
+            {% for lot in lots_peremption %}
+            <tr>
+                <td><a href="{% url 'produits:detail' lot.produit.id %}" class="text-decoration-none">{{ lot.produit }}</a></td>
+                <td>{{ lot.numero_lot }}</td>
+                <td>{{ lot.quantite }}</td>
+                <td>{{ lot.date_peremption }}</td>
+                <td>
+                    {% if lot.statut_peremption == 'perime' %}<span class="badge-glass bg-danger-subtle text-danger">Périmé</span>
+                    {% elif lot.statut_peremption == 'critique' %}<span class="badge-glass bg-warning-subtle text-warning">Critique</span>
+                    {% else %}<span class="badge-glass bg-info-subtle text-info">Proche</span>{% endif %}
+                </td>
+                <td>{{ lot.emplacement|default:"—" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Aucune alerte de péremption</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h4 class="page-titre mb-3">Produits en stock bas</h4>
+<div class="table-glass-wrap">
+    <table class="table table-sm mb-0">
+        <thead><tr><th>Produit</th><th>Stock actuel</th><th>Seuil minimum</th></tr></thead>
+        <tbody>
+            {% for produit in produits_stock_bas %}
+            <tr>
+                <td><a href="{% url 'produits:detail' produit.id %}" class="text-decoration-none">{{ produit }}</a></td>
+                <td>{{ produit.stock_total }}</td>
+                <td>{{ produit.stock_min }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-center text-muted py-4">Aucun produit en stock bas</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

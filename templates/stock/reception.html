@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Réception de stock{% endblock %}
+
+{% block content %}
+<h2 class="page-titre mb-4">Réception de stock (nouveau lot)</h2>
+
+<div class="form-glass">
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row g-4">
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.produit.id_for_label }}">Produit</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-capsule"></i></span>
+                    {{ form.produit }}
+                </div>
+            </div>
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.fournisseur.id_for_label }}">Fournisseur</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-truck"></i></span>
+                    {{ form.fournisseur }}
+                </div>
+            </div>
+
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.emplacement.id_for_label }}">Emplacement</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    {{ form.emplacement }}
+                </div>
+            </div>
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.numero_lot.id_for_label }}">Numéro de lot</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+                    {{ form.numero_lot }}
+                </div>
+            </div>
+
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.date_reception.id_for_label }}">Date de réception</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                    {{ form.date_reception }}
+                </div>
+            </div>
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.date_peremption.id_for_label }}">Date de péremption</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar-x"></i></span>
+                    {{ form.date_peremption }}
+                </div>
+            </div>
+
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.quantite.id_for_label }}">Quantité</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-box-seam"></i></span>
+                    {{ form.quantite }}
+                </div>
+            </div>
+            <div class="col-md-6 champ-icone">
+                <label for="{{ form.prix_achat_unitaire.id_for_label }}">Prix d'achat unitaire</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-cash-coin"></i></span>
+                    {{ form.prix_achat_unitaire }}
+                    <span class="input-group-text">DA</span>
+                </div>
+            </div>
+        </div>
+
+        {% if form.errors %}
+        <div class="alert alert-danger mt-4">
+            Merci de corriger les erreurs ci-dessus.
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-teal">
+                <i class="bi bi-check-circle"></i> Enregistrer la réception
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Reçu de vente{% endblock %}
+
+{% block content %}
+<h2 class="page-titre mb-1"><i class="bi bi-receipt"></i> Reçu — Vente #{{ vente.id }}</h2>
+<p class="text-muted mb-4">{{ vente.date_vente }}</p>
+
+<div class="table-glass-wrap mb-4">
+    <table class="table mb-0">
+        <thead>
+            <tr><th>Produit</th><th>Qté</th><th>Prix unit.</th><th>Total ligne</th>{% if vente.tiers_payant_cnas %}<th>Remboursé CNAS</th>{% endif %}</tr>
+        </thead>
+        <tbody>
+            {% for ligne in vente.lignes.all %}
+            <tr>
+                <td>{{ ligne.produit }}</td>
+                <td>{{ ligne.quantite }}</td>
+                <td>{{ ligne.prix_unitaire }} DA</td>
+                <td>{{ ligne.montant_ligne }} DA</td>
+                {% if vente.tiers_payant_cnas %}<td>{{ ligne.montant_rembourse_ligne }} DA</td>{% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="form-glass mb-4">
+    <p class="mb-2"><strong>Montant total :</strong> {{ vente.montant_total }} DA</p>
+    {% if vente.tiers_payant_cnas %}
+        <p class="mb-2"><strong>Remboursé CNAS :</strong> {{ vente.montant_rembourse_cnas }} DA</p>
+        <p class="mb-0"><strong>À charge du patient :</strong> {{ vente.montant_a_charge_patient }} DA</p>
+    {% endif %}
+</div>
+
+<a href="{% url 'ventes:recu_pdf' vente.id %}" class="btn btn-bleu-glass"><i class="bi bi-file-earmark-pdf"></i> Télécharger en PDF</a>
+{% endblock %}

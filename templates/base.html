@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Pharmacie Stock{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard:accueil' %}">
+                <i class="bi bi-capsule"></i> Pharmacie Stock
+            </a>
+            <div class="navbar-nav ms-auto flex-row gap-1">
+                {% if user.is_authenticated %}
+                    {% if user.profil.est_titulaire %}
+                        <a class="nav-link" href="{% url 'dashboard:accueil' %}">Tableau de bord</a>
+                    {% endif %}
+                    <a class="nav-link" href="{% url 'produits:liste' %}">Produits</a>
+                    <a class="nav-link" href="{% url 'stock:reception' %}">Réception</a>
+                    <a class="nav-link" href="{% url 'ventes:panier' %}">Panier</a>
+                    <a class="nav-link" href="{% url 'inventaire:liste' %}">Inventaire</a>
+                    <a class="nav-link" href="{% url 'alertes:liste' %}">Alertes</a>
+                    {% if user.profil.est_titulaire %}
+                        <a class="nav-link" href="/admin/">Admin</a>
+                    {% endif %}
+                    <span class="nav-link text-muted">{{ user.username }}</span>
+<form method="post" action="{% url 'logout' %}" class="d-inline">
+    {% csrf_token %}
+    <button type="submit" class="nav-link btn btn-link p-0 border-0 bg-transparent" style="text-decoration: none;">
+        Déconnexion
+    </button>
+</form>                {% else %}
+                    <a class="nav-link" href="{% url 'login' %}">Connexion</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 pb-5">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

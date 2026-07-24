@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-titre mb-0">Tableau de bord</h2>
+    <a href="{% url 'alertes:liste' %}" class="text-decoration-none">Voir les alertes <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card teal">
+            <div class="stat-icon teal"><i class="bi bi-database"></i></div>
+            <div>
+                <p class="stat-valeur">{{ valeur_stock|floatformat:0 }} DA</p>
+                <p class="stat-label">Valeur du stock</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card teal">
+            <div class="stat-icon teal"><i class="bi bi-cart3"></i></div>
+            <div>
+                <p class="stat-valeur">{{ ventes_jour.montant_total|floatformat:0 }} DA</p>
+                <p class="stat-label">Ventes aujourd'hui ({{ ventes_jour.nombre_ventes }})</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bleu">
+            <div class="stat-icon bleu"><i class="bi bi-graph-up-arrow"></i></div>
+            <div>
+                <p class="stat-valeur">{{ ventes_30j.montant_total|floatformat:0 }} DA</p>
+                <p class="stat-label">Ventes 30 derniers jours</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card danger">
+            <div class="stat-icon danger"><i class="bi bi-exclamation-triangle"></i></div>
+            <div>
+                <p class="stat-valeur">{{ alertes.perimes|add:alertes.critiques }}</p>
+                <p class="stat-label">Lots urgents</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="panel-glass">
+            <div class="panel-header d-flex justify-content-between">
+                <span><i class="bi bi-graph-up text-primary"></i> Produits les plus vendus (30j)</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for item in top_ventes %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ item.produit__nom_commercial }}</span>
+                    <span class="badge rounded-pill bg-primary">{{ item.quantite_totale }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted text-center py-4">Aucune vente sur la période</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="panel-glass">
+            <div class="panel-header">
+                <i class="bi bi-moon text-secondary"></i> Produits dormants (aucune sortie depuis 90j)
+            </div>
+            <ul class="list-group list-group-flush">
+                {% for produit in produits_dormants %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="{% url 'produits:detail' produit.id %}" class="text-decoration-none">{{ produit }}</a>
+                    <span class="badge rounded-pill bg-secondary">{{ produit.stock_total }} en stock</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted text-center py-4">Aucun produit dormant détecté</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

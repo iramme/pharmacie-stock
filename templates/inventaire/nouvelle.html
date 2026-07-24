@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Nouvelle session d'inventaire{% endblock %}
+
+{% block content %}
+<h2 class="page-titre mb-4"><i class="bi bi-clipboard-plus"></i> Ouvrir une nouvelle session d'inventaire</h2>
+
+<div class="form-glass" style="max-width: 500px;">
+    <p class="text-muted small mb-3">Un instantané du stock théorique actuel sera pris pour tous les lots en stock.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="champ-icone mb-3">
+            <label>Nom de la session</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                <input type="text" name="nom" class="form-control" placeholder="Ex: Inventaire trimestriel - Juillet 2026" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-teal"><i class="bi bi-play-circle"></i> Ouvrir la session</button>
+    </form>
+</div>
+{% endblock %}

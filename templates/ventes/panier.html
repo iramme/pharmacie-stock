@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Panier{% endblock %}
+
+{% block content %}
+<h2>Panier</h2>
+
+<table class="table">
+    <thead>
+        <tr><th>Produit</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for ligne in lignes %}
+        <tr>
+            <td>{{ ligne.produit }}</td>
+            <td>{{ ligne.quantite }}</td>
+            <td>{{ ligne.sous_total }} DA</td>
+            <td>
+                <a href="{% url 'ventes:retirer' ligne.produit.id %}" class="btn btn-sm btn-outline-danger">Retirer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted">Panier vide</td></tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><th colspan="2">Total</th><th>{{ total }} DA</th><th></th></tr>
+    </tfoot>
+</table>
+
+{% if lignes %}
+<form method="post" action="{% url 'ventes:valider' %}" class="border rounded p-3 bg-light">
+    {% csrf_token %}
+    <div class="form-check mb-2">
+        <input type="checkbox" class="form-check-input" name="tiers_payant_cnas" id="tiers_payant" onclick="document.getElementById('champs_cnas').classList.toggle('d-none')">
+        <label class="form-check-label" for="tiers_payant">Tiers payant CNAS</label>
+    </div>
+    <div id="champs_cnas" class="d-none mb-2">
+        <input type="text" name="numero_assure_cnas" class="form-control mb-2" placeholder="Numéro d'assuré CNAS">
+        <input type="text" name="nom_patient" class="form-control" placeholder="Nom du patient">
+    </div>
+    <button type="submit" class="btn btn-success">Valider la vente</button>
+</form>
+{% endif %}
+{% endblock %}

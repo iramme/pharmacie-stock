@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}{{ produit }}{% endblock %}
+
+{% block content %}
+<h2 class="page-titre mb-1">{{ produit }}</h2>
+<p class="text-muted mb-4">{{ produit.dci|default:"" }}</p>
+
+<div class="form-glass mb-4">
+    <div class="row g-3">
+        <div class="col-md-3"><strong>Laboratoire</strong><br><span class="text-muted">{{ produit.laboratoire|default:"—" }}</span></div>
+        <div class="col-md-3"><strong>Prix vente</strong><br><span class="text-muted">{{ produit.prix_vente }} DA</span></div>
+        <div class="col-md-3"><strong>Stock total</strong><br><span class="text-muted">{{ produit.stock_total }}</span></div>
+        <div class="col-md-3">
+            <strong>Statut</strong><br>
+            {% if produit.stock_bas %}
+                <span class="badge-glass bg-danger-subtle text-danger">Stock bas</span>
+            {% else %}
+                <span class="badge-glass bg-success-subtle text-success">OK</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<h4 class="page-titre mb-3"><i class="bi bi-boxes"></i> Lots en stock (ordre FEFO)</h4>
+<div class="table-glass-wrap">
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>N° Lot</th>
+                <th>Quantité</th>
+                <th>Date péremption</th>
+                <th>Statut</th>
+                <th>Emplacement</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lot in lots %}
+            <tr>
+                <td>{{ lot.numero_lot }}</td>
+                <td>{{ lot.quantite }}</td>
+                <td>{{ lot.date_peremption }}</td>
+                <td>
+                    {% if lot.statut_peremption == 'perime' %}<span class="badge-glass bg-danger-subtle text-danger">Périmé</span>
+                    {% elif lot.statut_peremption == 'critique' %}<span class="badge-glass bg-warning-subtle text-warning">Critique</span>
+                    {% elif lot.statut_peremption == 'proche' %}<span class="badge-glass bg-info-subtle text-info">Proche</span>
+                    {% else %}<span class="badge-glass bg-success-subtle text-success">OK</span>
+                    {% endif %}
+                </td>
+                <td>{{ lot.emplacement|default:"—" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Aucun lot en stock</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
